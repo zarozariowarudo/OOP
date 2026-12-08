@@ -7,4 +7,5 @@
   <Project Path="1_OOP/1_OOP.vcxproj" Id="8f5d9043-04a0-4ef5-97c7-b17a1395d243" />
   <Project Path="2_dot_class/2_dot_class.vcxproj" Id="c7973b1a-0816-40cb-b78b-6e9c2a32bed1" />
   <Project Path="2_Incapsulation/2_Incapsulation.vcxproj" Id="1c267d36-ed4d-4d76-9782-a15db10f52b3" />
+  <Project Path="2_student/2_student.vcxproj" Id="eab1ba60-3be3-4321-8c7b-a8a836435f63" />
 </Solution>
