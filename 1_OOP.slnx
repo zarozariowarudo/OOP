@@ -8,4 +8,5 @@
   <Project Path="2_dot_class/2_dot_class.vcxproj" Id="c7973b1a-0816-40cb-b78b-6e9c2a32bed1" />
   <Project Path="2_Incapsulation/2_Incapsulation.vcxproj" Id="1c267d36-ed4d-4d76-9782-a15db10f52b3" />
   <Project Path="2_student/2_student.vcxproj" Id="eab1ba60-3be3-4321-8c7b-a8a836435f63" />
+  <Project Path="Rectangle_class/Rectangle_class.vcxproj" Id="39eab93e-a842-47c4-b789-61035767ff61" />
 </Solution>
