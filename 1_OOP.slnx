@@ -3,10 +3,12 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="04_inlineStaticDelegation/04_inlineStaticDelegation.vcxproj" Id="b8ead324-cad1-4716-b1c8-0717d7d22f87" />
   <Project Path="1_hw/1_hw.vcxproj" Id="ba112be2-33f1-4e71-b069-caba4c368d10" />
   <Project Path="1_OOP/1_OOP.vcxproj" Id="8f5d9043-04a0-4ef5-97c7-b17a1395d243" />
   <Project Path="2_dot_class/2_dot_class.vcxproj" Id="c7973b1a-0816-40cb-b78b-6e9c2a32bed1" />
   <Project Path="2_Incapsulation/2_Incapsulation.vcxproj" Id="1c267d36-ed4d-4d76-9782-a15db10f52b3" />
   <Project Path="2_student/2_student.vcxproj" Id="eab1ba60-3be3-4321-8c7b-a8a836435f63" />
+  <Project Path="PhoneBook/PhoneBook.vcxproj" Id="ea691685-15bc-46b9-9ea1-0113f2ea3722" />
   <Project Path="Rectangle_class/Rectangle_class.vcxproj" Id="39eab93e-a842-47c4-b789-61035767ff61" />
 </Solution>
