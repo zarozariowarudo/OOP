@@ -14,48 +14,93 @@ private:
 		string addInfo;
 	} abonent;
 
-	int abonentNum = 5;
-	abonent* abonentList = (abonent*)malloc(sizeof(abonent) * abonentNum);
+	int abonentNum;
+	abonent* abonentList;
 
 	static int count;
 public:
 	PhoneBook() 
 	{
-		for (int i = 0; i < abonentNum; i++)
-		{
-			abonentList[i].name = "empty";
-			abonentList[i].homePhone = "empty";
-			abonentList[i].workPhone = "empty";
-			abonentList[i].addInfo = "empty";
-		}
 		count++;
-	}
-	PhoneBook(int idx, string name) : PhoneBook()
-	{
-		this->abonentList[idx].name = name;
-	}
-	PhoneBook(int idx, string name, string homePhone) 
-				: PhoneBook(idx, name)
-	{
-		this->abonentList[idx].homePhone = homePhone;
-	}
-
-	PhoneBook(int idx, string name, 
-				string homePhone, string workPhone) 
-				: PhoneBook(idx, name, homePhone)
-	{
-		this->abonentList[idx].workPhone = workPhone;
-	}
-	PhoneBook(int idx, string name, string homePhone,
-				string workPhone, string addInfo) 
-				: PhoneBook(idx, name, homePhone, workPhone)
-	{
-		this->abonentList[idx].addInfo = addInfo;
 	}
 	~PhoneBook()
 	{
 		count--;
 		free(abonentList);
+	}
+
+	void Init(int size)
+	{
+		if (size <= 0) return;
+
+		this->abonentNum = size;
+		this->abonentList = (abonent*)malloc(sizeof(abonent) * abonentNum);
+
+		for (int i = 0; i < abonentNum; i++)
+		{
+			printf("Enter name:");
+			scanf_s("%s", abonentList[i].name);
+			printf("Enter homePhone:");
+			scanf_s("%s", abonentList[i].homePhone);
+			printf("Enter workPhone:");
+			scanf_s("%s", abonentList[i].workPhone);
+			printf("Enter addInfo:");
+			scanf_s("%s", abonentList[i].addInfo);
+		}
+	}
+
+	void addAbonent(abonent& a)
+	{
+		abonentNum++;
+		abonentList = (abonent*)realloc(abonentList, 
+						sizeof(abonent) * (abonentNum));
+
+		abonentList[abonentNum - 1] = a;
+	}
+
+	void deleteLast()
+	{
+		abonentNum--;
+		abonent* tmp = (abonent*)malloc(sizeof(abonent) * abonentNum);
+		if (!tmp) return;
+		for (int i = 0; i < abonentNum; i++)
+			tmp[i] = abonentList[i];
+		free(abonentList);
+		abonentList = tmp;
+	}
+
+	void searchByName(string name)
+	{
+		for (int i = 0; i < abonentNum; i++)
+		{
+			if (abonentList[i].name == name)
+			{
+				printf("Name: %s, home num: %s, work num: %s, add info: %s\n",
+					abonentList[i].name.c_str(), 
+					abonentList[i].homePhone.c_str(), 
+					abonentList[i].workPhone.c_str(), 
+					abonentList[i].addInfo.c_str());
+				return;
+			}
+		}
+		printf("Not found");
+	}
+
+	void searchByPhone(string workPhone)
+	{
+		for (int i = 0; i < abonentNum; i++)
+		{
+			if (abonentList[i].workPhone == workPhone)
+			{
+				printf("Name: %s, home num: %s, work num: %s, add info: %s\n",
+					abonentList[i].name.c_str(), 
+					abonentList[i].homePhone.c_str(), 
+					abonentList[i].workPhone.c_str(), 
+					abonentList[i].addInfo.c_str());
+				return;
+			}
+		}
+		printf("Not found");
 	}
 
 	static int getCount()
