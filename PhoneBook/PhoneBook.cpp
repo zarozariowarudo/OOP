@@ -6,41 +6,56 @@ using namespace std;
 class PhoneBook
 {
 private:
-	string name;
-	string homePhone;
-	string workPhone;
-	string addInfo;
+	typedef struct
+	{
+		string name;
+		string homePhone;
+		string workPhone;
+		string addInfo;
+	} abonent;
+
+	int abonentNum = 5;
+	abonent* abonentList = (abonent*)malloc(sizeof(abonent) * abonentNum);
 
 	static int count;
 public:
-	PhoneBook() : name("empty"), homePhone("empty"),
-		workPhone("empty"), addInfo("empty") 
+	PhoneBook() 
 	{
+		for (int i = 0; i < abonentNum; i++)
+		{
+			abonentList[i].name = "empty";
+			abonentList[i].homePhone = "empty";
+			abonentList[i].workPhone = "empty";
+			abonentList[i].addInfo = "empty";
+		}
 		count++;
 	}
-	PhoneBook(string name) : PhoneBook()
+	PhoneBook(int idx, string name) : PhoneBook()
 	{
-		this->name = name;
+		this->abonentList[idx].name = name;
 	}
-	PhoneBook(string name, string homePhone) : PhoneBook(name)
+	PhoneBook(int idx, string name, string homePhone) 
+				: PhoneBook(idx, name)
 	{
-		this->homePhone = homePhone;
+		this->abonentList[idx].homePhone = homePhone;
 	}
 
-	PhoneBook(string name, string homePhone, string workPhone) 
-				: PhoneBook(name, homePhone)
+	PhoneBook(int idx, string name, 
+				string homePhone, string workPhone) 
+				: PhoneBook(idx, name, homePhone)
 	{
-		this->workPhone = workPhone;
+		this->abonentList[idx].workPhone = workPhone;
 	}
-	PhoneBook(string name, string homePhone,
+	PhoneBook(int idx, string name, string homePhone,
 				string workPhone, string addInfo) 
-				: PhoneBook(name, homePhone, workPhone)
+				: PhoneBook(idx, name, homePhone, workPhone)
 	{
-		this->addInfo = addInfo;
+		this->abonentList[idx].addInfo = addInfo;
 	}
 	~PhoneBook()
 	{
 		count--;
+		free(abonentList);
 	}
 
 	static int getCount()
@@ -50,9 +65,14 @@ public:
 
 	void print()
 	{
+		for (int i = 0; i < abonentNum; i++)
+		{
 		printf("Name: %s, home num: %s, work num: %s, add info: %s\n",
-			name.c_str(), homePhone.c_str(), 
-			workPhone.c_str(), addInfo.c_str());
+			abonentList[i].name.c_str(), 
+			abonentList[i].homePhone.c_str(), 
+			abonentList[i].workPhone.c_str(), 
+			abonentList[i].addInfo.c_str());
+		}
 	}
 
 };
@@ -61,13 +81,13 @@ int PhoneBook::count = 0;
 
 int main()
 {
-	PhoneBook pb1("1");
+	PhoneBook pb1(1,"1");
 	pb1.print();
-	PhoneBook pb2("11", "22");
+	PhoneBook pb2(2,"11", "22");
 	pb2.print();
-	PhoneBook pb3("33", "44", "55");
+	PhoneBook pb3(3, "33", "44", "55");
 	pb3.print();
-	PhoneBook pb4("66", "77", "88", "99");
+	PhoneBook pb4(4, "66", "77", "88", "99");
 	pb4.print();
 
 	printf("Count^ %d", PhoneBook::getCount());
